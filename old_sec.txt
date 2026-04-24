@@ -1,0 +1,71 @@
+   919	  Future<void> _shield_oyunu_sec(Map oyuncular, Map ayarlar) async {
+   920	    if (!(ayarlar['shield_kazana'] ?? false)) {
+   921	      await Future.delayed(Duration(seconds: 1));
+   922	      await _asamayaGec('gece');
+   923	      return;
+   924	    }
+   925	
+   926	    if (!widget.benKurucuMuyum) return;
+   927	
+   928	    List<String> canli_oyuncular =
+   929	        oyuncular.entries
+   930	            .where((e) => e.value['oyunda_mi'] != false && e.value['yasiyor_mu'] == true)
+   931	            .map((e) => e.key.toString())
+   932	            .toList();
+   933	
+   934	    if (canli_oyuncular.isEmpty) {
+   935	      await _asamayaGec('gece');
+   936	      return;
+   937	    }
+   938	
+   939	    bool secimliOyunAcik = ayarlar['shield_secimli_oyun'] ?? false;
+   940	    if (!secimliOyunAcik) {
+   941	      // Eğer seçim kapalıysa, direkt matematik/hesaplama oyununu başlatıyor gibi devam et
+   942	      await _shield_hesaplama_oyunu_baslat(oyuncular, ayarlar);
+   943	      return;
+   944	    }
+   945	
+   946	    // Seçim ekranını başlat
+   947	    await _odaRef.child('shield_oyun_secim').set({
+   948	      'basladi': true,
+   949	      'basladi_zaman': ServerValue.timestamp,
+   950	      'secimler': {},
+   951	    });
+   952	
+   953	    // 5 saniye bekle
+   954	    await Future.delayed(Duration(seconds: 5));
+   955	
+   956	    // Seçimleri oku
+   957	    var secimSnapshot = await _odaRef.child('shield_oyun_secim/secimler').get();
+   958	    Map secimler = secimSnapshot.value as Map? ?? {};
+   959	
+   960	    // En çok oy alan oyunu belirle
+   961	    Map<int, int> oyunOylari = {};
+   962	    secimler.forEach((kid, oyunNo) {
+   963	      oyunOylari[oyunNo] = (oyunOylari[oyunNo] ?? 0) + 1;
+   964	    });
+   965	
+   966	    int secilenOyun = 0; // Default hesaplama
+   967	    if (oyunOylari.isNotEmpty) {
+   968	      int maxOy = oyunOylari.values.reduce((a, b) => a > b ? a : b);
+   969	      secilenOyun = oyunOylari.entries.firstWhere((e) => e.value == maxOy).key;
+   970	    }
+   971	
+   972	    print("SEÇİLEN OYUN: $secilenOyun");
+   973	
+   974	    // Seçim ekranını temizle
+   975	    await _odaRef.child('shield_oyun_secim').remove();
+   976	
+   977	    // Seçilen oyunu başlat
+   978	    if (secilenOyun == 0) {
+   979	      await _shield_hesaplama_oyunu_baslat(oyuncular, ayarlar);
+   980	    } else if (secilenOyun == 1) {
+   981	      await _shield_kazima_oyunu_baslat(oyuncular, ayarlar);
+   982	    } else {
+   983	      // Yakında oyunları
+   984	      ScaffoldMessenger.of(
+   985	        context,
+   986	      ).showSnackBar(SnackBar(content: Text("🚀 Bu oyun yakında gelecek!"), duration: Duration(seconds: 3)));
+   987	      await _asamayaGec('gece');
+   988	    }
+   989	  }

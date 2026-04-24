@@ -1,0 +1,28 @@
+                            leading: Icon(Icons.person, color: Colors.brown[400]),
+                            title: Text(o['isim'] ?? 'İsimsiz', style: TextStyle(fontSize: 18, color: Colors.white)),
+                            trailing:
+                                kendimMi
+                                    ? ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: hazir ? Colors.green[800] : Colors.grey[700],
+                                        padding: EdgeInsets.symmetric(horizontal: 12),
+                                      ),
+                                      onPressed: () {
+                                        _odaRef.child('oyuncular/$id').update({'hazir': !hazir});
+                                      },
+                                      child: Text(hazir ? "Hazır" : "Değil", style: TextStyle(color: Colors.white)),
+                                    )
+                                    : Icon(
+                                      hazir ? Icons.check_circle : Icons.cancel,
+                                      color: hazir ? Colors.green : Colors.grey,
+                                    ),
+                            shape: RoundedRectangleBorder(
+                              side: BorderSide(color: Colors.brown[800]!),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            tileColor: Color(0xFF1A0F08),
+                          ),
+                        );
+                      }).toList(),
+                      SizedBox(height: 20),
+                    ],

@@ -1,0 +1,86 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Flutter Web (Sabit Port)",
+            "request": "launch",
+            "type": "dart",
+            "args": [
+                "--web-port",
+                "3000"
+            ]
+        },
+        {
+            "name": "Oyuncu 1",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "userDataDir": "${workspaceFolder}/.chrome_profilleri/oyuncu1",
+            "runtimeArgs": [
+                "--window-size=350,800",
+                "--window-position=0,0",
+                "--app=http://localhost:3000"
+            ]
+        },
+        {
+            "name": "Oyuncu 2",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "userDataDir": "${workspaceFolder}/.chrome_profilleri/oyuncu2",
+            "runtimeArgs": [
+                "--window-size=350,800",
+                "--window-position=350,0",
+                "--app=http://localhost:3000"
+            ]
+        },
+        {
+            "name": "Oyuncu 3",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "userDataDir": "${workspaceFolder}/.chrome_profilleri/oyuncu3",
+            "runtimeArgs": [
+                "--window-size=350,800",
+                "--window-position=700,0",
+                "--app=http://localhost:3000"
+            ]
+        },
+        {
+            "name": "Oyuncu 4",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "userDataDir": "${workspaceFolder}/.chrome_profilleri/oyuncu4",
+            "runtimeArgs": [
+                "--window-size=350,800",
+                "--window-position=1050,0",
+                "--app=http://localhost:3000"
+            ]
+        },
+        {
+            "name": "Oyuncu 5",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:3000",
+            "userDataDir": "${workspaceFolder}/.chrome_profilleri/oyuncu5",
+            "runtimeArgs": [
+                "--window-size=350,800",
+                "--window-position=1400,0",
+                "--app=http://localhost:3000"
+            ]
+        }
+    ],
+    "compounds": [
+        {
+            "name": "🔥 Tüm Oyuncuları Başlat (5'li Test)",
+            "configurations": [
+                "Oyuncu 1",
+                "Oyuncu 2",
+                "Oyuncu 3",
+                "Oyuncu 4",
+                //"Oyuncu 5"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,92 @@
+  Widget _buildShieldOyunSecimEkrani(Map shieldOyunuSecim, String benimUid) {
+    List<Map<String, dynamic>> oyunlar = [
+      {'no': 0, 'isim': '🧮 KALKÜLASİON', 'aciklama': 'Matematiksel\nİşlemleri Çöz', 'renk': Colors.blue[700]},
+      {'no': 1, 'isim': '🎯 GİZEMLİ KAZI', 'aciklama': 'Boyayı Kazı\nDüzgün Şıkkı Bul', 'renk': Colors.purple[700]},
+      {'no': 2, 'isim': '🔍 EŞYA BUL', 'aciklama': 'Gizli Eşyaları\nBul', 'renk': Colors.orange[700]},
+      {'no': 3, 'isim': '🧪 İKSİR KAYNATMA', 'aciklama': 'Kazana\nHızlıca Tıkla', 'renk': Colors.green[700]},
+    ];
+
+    int kalanSaniye = 5;
+    if (shieldOyunuSecim['basladi_zaman'] != null) {
+      int baslangic = shieldOyunuSecim['basladi_zaman'] as int;
+      int gecen = ((DateTime.now().millisecondsSinceEpoch - baslangic) ~/ 1000).clamp(0, 5);
+      kalanSaniye = 5 - gecen;
+    }
+
+    return Center(
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                '⚡ SHIELD OYUN SEÇİN ⚡',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.amber[300]),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 8),
+              Text('Hangi oyunu oynamak istersiniz?', style: TextStyle(fontSize: 14, color: Colors.grey[400])),
+              SizedBox(height: 16),
+              Container(
+                padding: EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Color(0xFF1A0F08),
+                  border: Border.all(color: Colors.cyan[400]!, width: 2),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  'Kalan Zaman: $kalanSaniye sn',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: kalanSaniye > 2 ? Colors.green[300] : Colors.red[300],
+                  ),
+                ),
+              ),
+              SizedBox(height: 24),
+              // 2x2 Grid
+              for (var satir in [oyunlar.sublist(0, 2), oyunlar.sublist(2, 4)])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      for (var oyun in satir)
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () async {
+                              if (oyun['no'] == 3) {
+                                Navigator.push(context, MaterialPageRoute(builder: (context) => IksirKaynatmaOyunu()));
+                              } else {
+                                await _odaRef.child('shield_oyun_secim/secimler/$benimUid').set(oyun['no']);
+                              }
+                            },
+                            child: Container(
+                              margin: EdgeInsets.symmetric(horizontal: 6),
+                              padding: EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: oyun['renk'],
+                                border: Border.all(color: Colors.white30, width: 1.5),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    oyun['isim'],
+                                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  SizedBox(height: 6),
+                                  Text(
+                                    oyun['aciklama'],
+                                    style: TextStyle(fontSize: 11, color: Colors.white70, height: 1.3),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],

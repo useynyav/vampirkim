@@ -1,0 +1,13 @@
+2026/04/24-19:05:41.465 1810072 Reusing MANIFEST /Users/huseyin/Documents/Development/Flutter/vampirkoylu/.chrome_profilleri/oyuncu3/Default/IndexedDB/http_localhost_3000.indexeddb.leveldb/MANIFEST-000001
+2026/04/24-19:05:41.489 1810072 Recovering log #89
+2026/04/24-19:05:41.492 1810072 Reusing old log /Users/huseyin/Documents/Development/Flutter/vampirkoylu/.chrome_profilleri/oyuncu3/Default/IndexedDB/http_localhost_3000.indexeddb.leveldb/000089.log 
+2026/04/24-19:05:41.502 1810072 Level-0 table #94: started
+2026/04/24-19:05:41.505 1810072 Level-0 table #94: 3081 bytes OK
+2026/04/24-19:05:41.506 1810072 Delete type=0 #89
+2026/04/24-19:05:41.507 181002f Manual compaction at level-0 from '\x00\x1a\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x1b\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/04/24-19:07:00.712 181002d Compacting 1@1 + 1@2 files
+2026/04/24-19:07:00.715 181002d Generated table #95@1: 42 keys, 2755 bytes
+2026/04/24-19:07:00.715 181002d Compacted 1@1 + 1@2 files => 2755 bytes
+2026/04/24-19:07:00.718 181002d compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/04/24-19:07:00.718 181002d Delete type=2 #94
+2026/04/24-19:07:00.718 181002d Delete type=2 #91

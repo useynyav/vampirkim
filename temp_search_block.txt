@@ -1,0 +1,97 @@
+          String olenId = odaVerisi['son_olen_id'] ?? '';
+          Map olenKisi = oyuncular[olenId] ?? {};
+          String oIsim = olenKisi['isim'] ?? 'Biri';
+          String oRol = olenKisi['rol'] ?? 'Köylü';
+
+          Color oRengi = Colors.green;
+          IconData oIkon = Icons.agriculture;
+          String oResim = 'assets/images/koylu.png';
+          if (oRol == 'Vampir') {
+            oRengi = Colors.red[700]!;
+            oIkon = Icons.bloodtype;
+            oResim = 'assets/images/vampir.png';
+          }
+          if (oRol == 'Şifacı') {
+            oRengi = Colors.blue[400]!;
+            oIkon = Icons.healing;
+            oResim = 'assets/images/sifaci.png';
+          }
+
+          anaIcerik = Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "BU GECE BİRİNE KIYILDI...",
+                    style: TextStyle(
+                      fontFamily: 'Georgia',
+                      fontSize: 24,
+                      color: Colors.red[800],
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Container(
+                    width: 200,
+                    height: 280,
+                    decoration: BoxDecoration(
+                      color: Color(0xFF1A0F08),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: oRengi, width: 3),
+                      boxShadow: [BoxShadow(color: Colors.red[900]!.withOpacity(0.6), blurRadius: 20, spreadRadius: 5)],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(13),
+                      child: Image.asset(
+                        oResim,
+                        fit: BoxFit.cover,
+                        errorBuilder:
+                            (context, error, stackTrace) => Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(oIkon, size: 80, color: oRengi),
+                                SizedBox(height: 10),
+                                Text(oRol, style: TextStyle(color: Colors.white30)),
+                              ],
+                            ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    "$oIsim ($oRol)",
+                    style: TextStyle(
+                      fontFamily: 'Georgia',
+                      fontSize: 30,
+                      color: Colors.amber[100],
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    "Vampirlerin gazabına uğradı ve öldü...",
+                    style: TextStyle(
+                      fontFamily: 'Georgia',
+                      fontSize: 18,
+                      fontStyle: FontStyle.italic,
+                      color: Colors.brown[300],
+                    ),
+                  ),
+                  SizedBox(height: 40),
+                  if (widget.benKurucuMuyum)
+                    ElevatedButton.icon(
+                      onPressed: () => _asamayaGec('gunduz'),
+                      icon: Icon(Icons.check, color: Colors.amber),
+                      label: Text("TAMAM (GÜNDÜZE GEÇ)", style: TextStyle(fontFamily: 'Georgia')),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFF8B5A2B),
+                        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+                      ),
+                    ),
+                  if (!widget.benKurucuMuyum) Text("Kurucu bekleniyor...", style: TextStyle(color: Colors.brown[500])),
+                ],
+              ),
+            ),
+          );
+        } else if (durum == 'gunduz' || durum == 'oylama' || durum == 'gece') {

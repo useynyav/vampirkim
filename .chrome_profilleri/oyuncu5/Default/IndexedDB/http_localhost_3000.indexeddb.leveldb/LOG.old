@@ -1,0 +1,4 @@
+2026/04/24-13:32:09.779 179f8ed Reusing MANIFEST /Users/huseyin/Documents/Development/Flutter/vampirkoylu/.chrome_profilleri/oyuncu5/Default/IndexedDB/http_localhost_3000.indexeddb.leveldb/MANIFEST-000001
+2026/04/24-13:32:09.780 179f8ed Recovering log #56
+2026/04/24-13:32:09.780 179f8ed Reusing old log /Users/huseyin/Documents/Development/Flutter/vampirkoylu/.chrome_profilleri/oyuncu5/Default/IndexedDB/http_localhost_3000.indexeddb.leveldb/000056.log 
+2026/04/24-13:32:09.788 179f93f Manual compaction at level-0 from '\x00\x13\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x14\x00\x00\x00' @ 0 : 0; will stop at (end)

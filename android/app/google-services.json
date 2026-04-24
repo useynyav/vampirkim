@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "742429225448",
+    "firebase_url": "https://myvampirkoylu-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "myvampirkoylu",
+    "storage_bucket": "myvampirkoylu.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:742429225448:android:eb4354de76023b4409345d",
+        "android_client_info": {
+          "package_name": "com.example.vampirkoylu"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtXhFnf8V5BYL021yPAbDLd2yGU5ezJ2o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
