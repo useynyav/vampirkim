@@ -13,6 +13,7 @@ import 'iksir_kaynatma.dart';
 import 'balon_patlatma.dart';
 import 'zaman_algisi.dart';
 import 'algi_yanilmasi.dart';
+import 'web_homepage.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,6 +48,18 @@ class VampirKoyluApp extends StatelessWidget {
           style: ElevatedButton.styleFrom(backgroundColor: Color(0xFF8B0000), foregroundColor: Colors.amber[100]),
         ),
       ),
+      builder: (context, child) {
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            // Ekran genişliği 800'den büyükse PC/Web (Geniş Ekran) tanıtım sayfası
+            if (constraints.maxWidth >= 800) {
+              return WebHomePage();
+            }
+            // Dar ekran ise asıl oyunu göster
+            return child!;
+          },
+        );
+      },
       home: GirisEkrani(),
     );
   }
